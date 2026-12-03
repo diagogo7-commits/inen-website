@@ -66,9 +66,18 @@ const sourceOf = (page) => {
 };
 
 const genderLabel = (g) => (g === "female" ? "여성" : g === "male" ? "남성" : "-");
+const providerLabel = (p) => {
+  const v = String(p || "").toLowerCase();
+  if (v === "google") return "Google";
+  if (v === "apple") return "Apple";
+  if (v === "email" || v === "password") return "이메일";
+  return p ? String(p) : "이메일";
+};
 const statusPill = (s) => {
-  const cls = s === "승인됨" ? "ok" : s === "거절됨" ? "no" : "wait";
-  return `<span class="pill ${cls}">${esc(s || "작성 중")}</span>`;
+  const raw = s || "작성중";
+  const cls = raw === "승인됨" ? "ok" : raw === "거절됨" ? "no" : "wait";
+  const label = raw === "작성중" ? "프로필 작성 중" : raw;
+  return `<span class="pill ${cls}">${esc(label)}</span>`;
 };
 const safeImg = (src) => (/^data:image\/(jpeg|png|webp);base64,/.test(String(src)) || /^https:\/\//.test(String(src)) ? src : "");
 
@@ -177,9 +186,10 @@ async function loadAll() {
       list("likes").catch(() => []),
     ]);
     data.reservations = reservations.sort((a, b) => (b.at || 0) - (a.at || 0));
-    data.reviews = reviews.sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+    data.reviews = reviews.sort((a, b) => (b.submittedAt || b.createdAt || 0) - (a.submittedAt || a.createdAt || 0));
     data.profiles = Object.fromEntries(profiles.map((p) => [p.id, p]));
     data.priv = Object.fromEntries(priv.map((p) => [p.id, p]));
+    mergeOrphanApplicants();
     data.reports = reports.sort((a, b) => (b.at || 0) - (a.at || 0));
     data.feedback = feedback.sort((a, b) => (b.at || 0) - (a.at || 0));
     data.errors = errors;
@@ -196,8 +206,32 @@ function pendingReviews() {
   return data.reviews.filter((r) => r.status === "대기중");
 }
 
+function draftingReviews() {
+  return data.reviews.filter((r) => !r.status || r.status === "작성중");
+}
+
 function pendingRevisions() {
   return data.reviews.filter((r) => r.status === "승인됨" && r.revision?.status === "대기중");
+}
+
+/** private만 있고 reviews가 없는 기존 OAuth 가입자도 회원 목록에 보이게 합칩니다. */
+function mergeOrphanApplicants() {
+  const have = new Set(data.reviews.map((r) => r.id));
+  Object.entries(data.priv).forEach(([id, v]) => {
+    if (have.has(id)) return;
+    data.reviews.push({
+      id,
+      email: v.email || "",
+      nickname: data.profiles[id]?.nickname || "",
+      provider: v.provider || "",
+      status: "작성중",
+      createdAt: v.updatedAt || 0,
+      submittedAt: 0,
+      _orphan: true,
+    });
+    have.add(id);
+  });
+  data.reviews.sort((a, b) => (b.submittedAt || b.createdAt || 0) - (a.submittedAt || a.createdAt || 0));
 }
 
 function paint() {
@@ -238,10 +272,19 @@ function summary() {
   const approvedM = members.filter((r) => r.status === "승인됨" && data.profiles[r.id]?.gender === "male").length;
   const approvedF = members.filter((r) => r.status === "승인됨" && data.profiles[r.id]?.gender === "female").length;
   const dayAgo = Date.now() - 86400000;
+  const draft = draftingReviews();
+  const byProvider = (name) =>
+    by(members, (r) => {
+      const p = String(r.provider || "").toLowerCase();
+      if (name === "email") return !p || p === "email" || p === "password";
+      return p === name;
+    });
   const stat = (label, value, sub = "") => `<div class="card stat"><small>${label}</small><b>${value}</b><small>${sub}</small></div>`;
   return `
     <div class="grid">
       ${stat("사전예약", res.length, `남 ${by(res, (r) => r.gender === "male")} · 여 ${by(res, (r) => r.gender === "female")} · 한국 ${by(res, (r) => r.nationality === "kr")} · 일본 ${by(res, (r) => r.nationality === "jp")}`)}
+      ${stat("전체 가입(앱)", members.length, `이메일 ${byProvider("email")} · Google ${byProvider("google")} · Apple ${byProvider("apple")}`)}
+      ${stat("프로필 작성 중", draft.length, `심사 제출 전 · Google/Apple 포함`)}
       ${stat("가입 심사 대기", pendingReviews().length, `재승인 대기 ${pendingRevisions().length}`)}
       ${stat("승인된 회원", approvedM + approvedF, `남 ${approvedM} · 여 ${approvedF}`)}
       ${stat("거절", by(members, (r) => r.status === "거절됨"))}
@@ -360,11 +403,12 @@ function memberFacts(id) {
     ["교회 지역", v.churchRegion],
     ["Kakao / LINE", [v.kakao, v.line].filter(Boolean).join(" / ")],
     ["이메일", r.email || v.email],
+    ["가입 방식", providerLabel(r.provider || v.provider)],
     ["언어", (p.langs || []).join(", ")],
     ["이용 목적", [p.purpose, p.kids].filter(Boolean).join(" · ")],
     ["신앙 소개", p.quote],
     ["자기 소개", p.about],
-    ["신청", `${when(r.submittedAt)} · ${esc(r.platform || "")} ${esc(r.version || "")}`],
+    ["신청", `${when(r.submittedAt || r.createdAt)} · ${esc(r.platform || "")} ${esc(r.version || "")}`],
   ];
   return `<dl>${rows.map(([k, val]) => `<dt>${k}</dt><dd>${k === "신청" ? val : esc(val || "-")}</dd>`).join("")}</dl>`;
 }
@@ -377,15 +421,40 @@ function reasonsHtml(id) {
 
 function review() {
   const items = pendingReviews();
+  const drafts = draftingReviews();
   const revs = pendingRevisions();
-  if (!items.length && !revs.length) return `<div class="card"><h3>심사할 신청이 없습니다</h3><p class="muted">새 가입 신청이 오면 여기에 올라옵니다.</p></div>`;
+  if (!items.length && !revs.length && !drafts.length) {
+    return `<div class="card"><h3>심사할 신청이 없습니다</h3><p class="muted">새 가입 신청이 오면 여기에 올라옵니다.</p></div>`;
+  }
   return `
+    ${
+      drafts.length
+        ? `<div class="card"><h3>프로필 작성 중 ${drafts.length}명</h3>
+      <p class="muted">Google/Apple/이메일로 가입했지만 아직 교회 인증까지 제출하지 않은 사람입니다. 회원 탭에서도 볼 수 있어요.</p>
+      <table>
+        <tr><th>가입</th><th>닉네임</th><th>이메일</th><th>방식</th><th>상태</th></tr>
+        ${drafts
+          .map((r) => {
+            const p = data.profiles[r.id] || {};
+            const v = data.priv[r.id] || {};
+            return `<tr>
+              <td>${when(r.createdAt || r.submittedAt)}</td>
+              <td>${esc(p.nickname || r.nickname || "-")}</td>
+              <td>${esc(r.email || v.email || "-")}</td>
+              <td>${esc(providerLabel(r.provider || v.provider))}</td>
+              <td>${statusPill(r.status || "작성중")}</td>
+            </tr>`;
+          })
+          .join("")}
+      </table></div>`
+        : ""
+    }
     ${items
       .map(
         (r) => `<div class="card app">
         <div>${photosHtml(data.photos[r.id])}</div>
         <div>
-          <h3>${esc(data.profiles[r.id]?.nickname || r.nickname)} ${statusPill(r.status)}</h3>
+          <h3>${esc(data.profiles[r.id]?.nickname || r.nickname)} ${statusPill(r.status)} <small class="muted">${esc(providerLabel(r.provider))}</small></h3>
           ${memberFacts(r.id)}
           ${reasonsHtml(r.id)}
           <button class="btn ok" data-approve="${esc(r.id)}">승인</button>
@@ -431,19 +500,23 @@ function review() {
 function members() {
   return `
     <table>
-      <tr><th>신청</th><th>닉네임</th><th>성별</th><th>본명</th><th>교회</th><th>이메일</th><th>상태</th><th></th></tr>
+      <tr><th>신청</th><th>닉네임</th><th>성별</th><th>본명</th><th>교회</th><th>이메일</th><th>방식</th><th>상태</th><th></th></tr>
       ${data.reviews
         .map((r) => {
           const p = data.profiles[r.id] || {};
           const v = data.priv[r.id] || {};
+          const drafting = !r.status || r.status === "작성중";
           return `<tr>
-            <td>${when(r.submittedAt)}</td><td>${esc(p.nickname || r.nickname)}</td><td>${genderLabel(p.gender)}</td>
+            <td>${when(r.submittedAt || r.createdAt)}</td><td>${esc(p.nickname || r.nickname || "-")}</td><td>${genderLabel(p.gender)}</td>
             <td>${esc(v.realName)}</td><td>${esc(v.churchName)}</td><td>${esc(r.email || v.email)}</td>
-            <td>${statusPill(r.status)} ${r.rejectReasons?.length ? `<small class="muted">${esc(r.rejectReasons.join(", "))}</small>` : ""}</td>
+            <td>${esc(providerLabel(r.provider || v.provider))}</td>
+            <td>${statusPill(r.status || "작성중")} ${r.rejectReasons?.length ? `<small class="muted">${esc(r.rejectReasons.join(", "))}</small>` : ""}</td>
             <td>${
-              r.status === "승인됨"
-                ? `<button class="btn no" data-revoke="${esc(r.id)}">승인 취소</button>`
-                : `<button class="btn ok" data-approve="${esc(r.id)}">승인</button>`
+              drafting
+                ? `<span class="muted">제출 전</span>`
+                : r.status === "승인됨"
+                  ? `<button class="btn no" data-revoke="${esc(r.id)}">승인 취소</button>`
+                  : `<button class="btn ok" data-approve="${esc(r.id)}">승인</button>`
             }</td>
           </tr>`;
         })
