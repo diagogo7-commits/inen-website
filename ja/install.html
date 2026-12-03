@@ -55,13 +55,34 @@
 
           <h1>
             ストアで受け取って、<br />
-            <em>なかで始めてください。</em>
+            <em>始めてください。</em>
           </h1>
 
           <p class="lede">
             App Store・Google PlayからINENをインストールしたあと、登録とプロフィール設定まで進められます。
-            人数が揃うと運営が承認を開き、今日の紹介が始まります。
+            男女それぞれ50名が揃うと、運営が承認を開き紹介が始まります。
+            席が埋まる前に、ストアから受け取って承認申請まで進めてください。
           </p>
+
+          <div class="seats" aria-label="承認申請の状況">
+            <article data-seat="male">
+              <header>
+                <b>男性</b>
+                <em data-seat-tag>募集中</em>
+              </header>
+              <div class="seat-track is-sky" aria-hidden="true"><i data-seat-fill></i></div>
+              <p data-seat-count>0 / 50</p>
+            </article>
+            <article data-seat="female">
+              <header>
+                <b>女性</b>
+                <em data-seat-tag>募集中</em>
+              </header>
+              <div class="seat-track" aria-hidden="true"><i data-seat-fill></i></div>
+              <p data-seat-count>0 / 50</p>
+            </article>
+          </div>
+          <p class="seat-note" id="seat-note"></p>
 
           <ol class="path" aria-label="参加の流れ">
             <li class="is-now"><span>01</span>アプリ</li>
@@ -99,7 +120,7 @@
             <a class="btn btn-fill" href="index.html#top">ホームへ</a>
           </div>
           <p class="fine" style="margin-top: 14px">
-            登録後は通知を必ずオンにしてください。人数が揃い紹介が始まるとき、すぐ案内を受け取れます。
+            登録後は通知を必ずオンにしてください。男女50名が揃い紹介が開くとき、すぐ案内を受け取れます。
           </p>
         </div>
       </section>

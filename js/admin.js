@@ -16,6 +16,7 @@ import {
   limit,
   orderBy,
   query,
+  setDoc,
   updateDoc,
   writeBatch,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -240,11 +241,39 @@ async function loadAll() {
     data.errors = errors;
     data.matches = matches.length;
     data.likes = likes.length;
+    await publishLaunchCounts().catch(() => {});
     paint();
   } catch (err) {
     root.innerHTML = `<div class="card"><h2>불러오지 못했습니다</h2><p class="muted">${esc(err.code || err.message)}</p>
       <p class="muted">Firestore 보안 규칙(firestore.rules)이 배포되었는지, 관리자 이메일 인증이 끝났는지 확인해 주세요.</p></div>`;
   }
+}
+
+/**
+ * 설치 페이지 남·여 진행 바용 공개 집계.
+ * 분자: reviews 승인신청(프로필 제출·대기중·승인됨). 작성중·거절 제외.
+ * 성별: profiles.gender (없으면 review.gender).
+ * 문서: public/launchCounts — 사이트는 비로그인 REST로 읽습니다(규칙에 공개 읽기 필요).
+ */
+async function publishLaunchCounts() {
+  const tallies = { male: 0, female: 0 };
+  for (const r of data.reviews) {
+    const status = r.status || "작성중";
+    if (status !== "대기중" && status !== "승인됨") continue;
+    const gender = data.profiles[r.id]?.gender || r.gender;
+    if (gender === "male" || gender === "female") tallies[gender] += 1;
+  }
+  await setDoc(
+    doc(db, "public", "launchCounts"),
+    {
+      male: tallies.male,
+      female: tallies.female,
+      caps: { male: 50, female: 50 },
+      source: "reviews",
+      updatedAt: Date.now(),
+    },
+    { merge: true }
+  );
 }
 
 function pendingReviews() {

@@ -55,13 +55,34 @@
 
           <h1>
             스토어에서 받고,<br />
-            <em>안에서 시작하세요.</em>
+            <em>시작하세요.</em>
           </h1>
 
           <p class="lede">
             App Store · Google Play에서 INEN을 설치한 뒤 가입과 프로필 설정까지 진행할 수 있어요.
-            인원이 모이면 운영팀이 승인을 열어 오늘의 소개가 시작됩니다.
+            남녀 50명 인원이 채워지면 운영팀이 승인을 열어 소개가 시작됩니다.
+            자리가 차기 전에 스토어에서 받고, 승인 신청까지 이어 주세요.
           </p>
+
+          <div class="seats" aria-label="승인 신청 현황">
+            <article data-seat="male">
+              <header>
+                <b>남성</b>
+                <em data-seat-tag>모집 중</em>
+              </header>
+              <div class="seat-track is-sky" aria-hidden="true"><i data-seat-fill></i></div>
+              <p data-seat-count>0 / 50</p>
+            </article>
+            <article data-seat="female">
+              <header>
+                <b>여성</b>
+                <em data-seat-tag>모집 중</em>
+              </header>
+              <div class="seat-track" aria-hidden="true"><i data-seat-fill></i></div>
+              <p data-seat-count>0 / 50</p>
+            </article>
+          </div>
+          <p class="seat-note" id="seat-note"></p>
 
           <ol class="path" aria-label="참여 순서">
             <li class="is-now"><span>01</span>앱 설치</li>
@@ -99,7 +120,7 @@
             <a class="btn btn-fill" href="index.html#top">홈으로</a>
           </div>
           <p class="fine" style="margin-top: 14px">
-            가입 후 알림을 꼭 켜 두세요. 인원이 모여 소개가 시작될 때 바로 안내받을 수 있습니다.
+            가입 후 알림을 꼭 켜 두세요. 남녀 50명이 채워져 소개가 열릴 때 바로 안내받을 수 있습니다.
           </p>
         </div>
       </section>
