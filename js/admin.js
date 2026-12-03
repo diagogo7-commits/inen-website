@@ -66,12 +66,57 @@ const sourceOf = (page) => {
 };
 
 const genderLabel = (g) => (g === "female" ? "여성" : g === "male" ? "남성" : "-");
+const isAppleRelay = (email) => /@privaterelay\.appleid\.com$/i.test(String(email || "").trim());
+const providerOf = (r = {}, v = {}) => {
+  const raw = String(r.provider || v.provider || "").toLowerCase();
+  if (raw === "google" || raw === "apple") return raw;
+  if (raw === "email" || raw === "password") return "email";
+  const emails = [r.authEmail, r.email, v.authEmail, v.email, r.contactEmail, v.contactEmail];
+  if (emails.some(isAppleRelay)) return "apple";
+  return raw || "email";
+};
 const providerLabel = (p) => {
   const v = String(p || "").toLowerCase();
   if (v === "google") return "Google";
   if (v === "apple") return "Apple";
   if (v === "email" || v === "password") return "이메일";
   return p ? String(p) : "이메일";
+};
+const providerPill = (p) => {
+  const key = providerOf({ provider: p }, {});
+  const cls = key === "apple" ? "apple" : key === "google" ? "google" : "email";
+  return `<span class="pill provider ${cls}">${esc(providerLabel(key))}</span>`;
+};
+/** 안내 메일을 보낼 수 있는 주소를 우선하고, 릴레이만 있으면 한계를 표시합니다. */
+const emailInfo = (r = {}, v = {}) => {
+  const authEmail = String(r.authEmail || v.authEmail || "").trim();
+  const contactEmail = String(r.contactEmail || v.contactEmail || "").trim();
+  const stored = String(r.email || v.email || "").trim();
+  const candidates = [contactEmail, stored, authEmail].filter(Boolean);
+  const reachable = candidates.find((e) => e && !isAppleRelay(e)) || "";
+  const relay = candidates.find(isAppleRelay) || "";
+  if (reachable) {
+    return {
+      primary: reachable,
+      note: relay && reachable !== relay ? `Auth: ${relay}` : "",
+      relayOnly: false,
+    };
+  }
+  if (relay) {
+    return {
+      primary: relay,
+      note: "Apple 비공개 릴레이 · 실메일 없음(안내 메일 불가)",
+      relayOnly: true,
+    };
+  }
+  return { primary: "-", note: "", relayOnly: false };
+};
+const emailCell = (r, v) => {
+  const info = emailInfo(r, v);
+  if (info.relayOnly) {
+    return `<span class="email-main is-relay">${esc(info.primary)}</span><br /><small class="muted warn">${esc(info.note)}</small>`;
+  }
+  return `${esc(info.primary)}${info.note ? `<br /><small class="muted">${esc(info.note)}</small>` : ""}`;
 };
 const statusPill = (s) => {
   const raw = s || "작성중";
@@ -275,8 +320,8 @@ function summary() {
   const draft = draftingReviews();
   const byProvider = (name) =>
     by(members, (r) => {
-      const p = String(r.provider || "").toLowerCase();
-      if (name === "email") return !p || p === "email" || p === "password";
+      const p = providerOf(r, data.priv[r.id] || {});
+      if (name === "email") return p === "email";
       return p === name;
     });
   const stat = (label, value, sub = "") => `<div class="card stat"><small>${label}</small><b>${value}</b><small>${sub}</small></div>`;
@@ -402,15 +447,20 @@ function memberFacts(id) {
     ["담임목사", v.pastorName],
     ["교회 지역", v.churchRegion],
     ["Kakao / LINE", [v.kakao, v.line].filter(Boolean).join(" / ")],
-    ["이메일", r.email || v.email],
-    ["가입 방식", providerLabel(r.provider || v.provider)],
+    ["가입 방식", providerLabel(providerOf(r, v))],
+    ["연락 이메일", emailInfo(r, v).primary],
+    ["Auth 이메일", r.authEmail || v.authEmail || (isAppleRelay(r.email || v.email) ? r.email || v.email : "")],
+    ["이메일 안내", emailInfo(r, v).relayOnly ? "Apple 비공개 릴레이만 있음 · 실메일 없음" : ""],
     ["언어", (p.langs || []).join(", ")],
     ["이용 목적", [p.purpose, p.kids].filter(Boolean).join(" · ")],
     ["신앙 소개", p.quote],
     ["자기 소개", p.about],
     ["신청", `${when(r.submittedAt || r.createdAt)} · ${esc(r.platform || "")} ${esc(r.version || "")}`],
   ];
-  return `<dl>${rows.map(([k, val]) => `<dt>${k}</dt><dd>${k === "신청" ? val : esc(val || "-")}</dd>`).join("")}</dl>`;
+  return `<dl>${rows
+    .filter(([, val]) => val !== "" && val != null)
+    .map(([k, val]) => `<dt>${k}</dt><dd>${k === "신청" ? val : esc(val || "-")}</dd>`)
+    .join("")}</dl>`;
 }
 
 function reasonsHtml(id) {
@@ -432,7 +482,7 @@ function review() {
         ? `<div class="card"><h3>프로필 작성 중 ${drafts.length}명</h3>
       <p class="muted">Google/Apple/이메일로 가입했지만 아직 교회 인증까지 제출하지 않은 사람입니다. 회원 탭에서도 볼 수 있어요.</p>
       <table>
-        <tr><th>가입</th><th>닉네임</th><th>이메일</th><th>방식</th><th>상태</th></tr>
+        <tr><th>가입</th><th>닉네임</th><th>방식</th><th>이메일</th><th>상태</th></tr>
         ${drafts
           .map((r) => {
             const p = data.profiles[r.id] || {};
@@ -440,8 +490,8 @@ function review() {
             return `<tr>
               <td>${when(r.createdAt || r.submittedAt)}</td>
               <td>${esc(p.nickname || r.nickname || "-")}</td>
-              <td>${esc(r.email || v.email || "-")}</td>
-              <td>${esc(providerLabel(r.provider || v.provider))}</td>
+              <td>${providerPill(providerOf(r, v))}</td>
+              <td>${emailCell(r, v)}</td>
               <td>${statusPill(r.status || "작성중")}</td>
             </tr>`;
           })
@@ -454,7 +504,7 @@ function review() {
         (r) => `<div class="card app">
         <div>${photosHtml(data.photos[r.id])}</div>
         <div>
-          <h3>${esc(data.profiles[r.id]?.nickname || r.nickname)} ${statusPill(r.status)} <small class="muted">${esc(providerLabel(r.provider))}</small></h3>
+          <h3>${esc(data.profiles[r.id]?.nickname || r.nickname)} ${statusPill(r.status)} ${providerPill(providerOf(r, data.priv[r.id] || {}))}</h3>
           ${memberFacts(r.id)}
           ${reasonsHtml(r.id)}
           <button class="btn ok" data-approve="${esc(r.id)}">승인</button>
@@ -500,7 +550,7 @@ function review() {
 function members() {
   return `
     <table>
-      <tr><th>신청</th><th>닉네임</th><th>성별</th><th>본명</th><th>교회</th><th>이메일</th><th>방식</th><th>상태</th><th></th></tr>
+      <tr><th>신청</th><th>닉네임</th><th>성별</th><th>본명</th><th>교회</th><th>방식</th><th>이메일</th><th>상태</th><th></th></tr>
       ${data.reviews
         .map((r) => {
           const p = data.profiles[r.id] || {};
@@ -508,8 +558,9 @@ function members() {
           const drafting = !r.status || r.status === "작성중";
           return `<tr>
             <td>${when(r.submittedAt || r.createdAt)}</td><td>${esc(p.nickname || r.nickname || "-")}</td><td>${genderLabel(p.gender)}</td>
-            <td>${esc(v.realName)}</td><td>${esc(v.churchName)}</td><td>${esc(r.email || v.email)}</td>
-            <td>${esc(providerLabel(r.provider || v.provider))}</td>
+            <td>${esc(v.realName)}</td><td>${esc(v.churchName)}</td>
+            <td>${providerPill(providerOf(r, v))}</td>
+            <td>${emailCell(r, v)}</td>
             <td>${statusPill(r.status || "작성중")} ${r.rejectReasons?.length ? `<small class="muted">${esc(r.rejectReasons.join(", "))}</small>` : ""}</td>
             <td>${
               drafting
@@ -527,7 +578,8 @@ function members() {
 function nameOf(uid) {
   const p = data.profiles[uid];
   const r = data.reviews.find((x) => x.id === uid);
-  return `${esc(p?.nickname || "?")} <small class="muted">${esc(r?.email || data.priv[uid]?.email || uid)}</small>`;
+  const info = emailInfo(r || {}, data.priv[uid] || {});
+  return `${esc(p?.nickname || "?")} <small class="muted">${esc(info.primary === "-" ? uid : info.primary)}</small>`;
 }
 
 function reports() {
