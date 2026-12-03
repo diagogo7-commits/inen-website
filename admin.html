@@ -83,6 +83,11 @@
       .pill.wait { background: #f3e3c4; }
       .pill.ok { background: #d6ead9; }
       .pill.no { background: #f2d4cf; }
+      .pill.provider.apple { background: #111; color: #fff; }
+      .pill.provider.google { background: #e8f0fe; color: #1a73e8; }
+      .pill.provider.email { background: #eceae4; color: #444; }
+      .email-main.is-relay { color: var(--no); }
+      .muted.warn { color: var(--no); }
       .app { display: grid; grid-template-columns: 260px 1fr; gap: 18px; }
       .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
       .photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--line); cursor: zoom-in; }
@@ -153,6 +158,6 @@
     <main id="root"><p class="muted">불러오는 중…</p></main>
     <div id="zoom"><img alt="" /></div>
     <script src="js/firebase-config.js?v=3"></script>
-    <script type="module" src="js/admin.js?v=3"></script>
+    <script type="module" src="js/admin.js?v=4"></script>
   </body>
 </html>
