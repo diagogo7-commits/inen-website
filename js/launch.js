@@ -22,8 +22,8 @@ window.InenLaunch = {
     androidGroup: "",
   },
   paths: {
-    landing: "index.html",
-    home: "home.html",
+    landing: "install.html",
+    home: "index.html",
     install: "install.html",
   },
 };

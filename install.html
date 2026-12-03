@@ -3,9 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>INEN — 앱 설치</title>
-    <meta name="description" content="INEN 앱 설치 안내. App Store · Google Play에서 받고, 가입·프로필 후 승인을 기다립니다." />
+    <title>INEN — 앱 설치 · 클로즈 베타</title>
+    <meta
+      name="description"
+      content="INEN 클로즈 베타. App Store · Google Play에서 설치하고, 가입·프로필 설정 후 승인되면 소개가 시작됩니다."
+    />
     <meta name="theme-color" content="#f7f3ee" />
+    <meta property="og:title" content="INEN — 앱 설치 · 클로즈 베타" />
+    <meta property="og:description" content="하루 한 사람. 믿음 안에서 만나고, 열매를 맺은 뒤 떠납니다." />
+    <meta property="og:image" content="images/splash-field.png" />
     <link rel="icon" type="image/png" href="images/favicon.png?v=2" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="alternate" hreflang="ko" href="install.html" />
@@ -18,16 +24,16 @@
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body class="page-install">
+  <body class="page-landing">
     <a class="skip" href="#stores">설치로 건너뛰기</a>
 
     <header class="nav" id="nav">
       <div class="nav-inner">
-        <a class="wordmark" href="home.html#top" aria-label="INEN 홈">INEN</a>
+        <a class="wordmark" href="index.html#top" aria-label="INEN 홈">INEN</a>
         <nav class="nav-links" id="nav-links" aria-label="주요 메뉴">
-          <a href="home.html#story">이야기</a>
-          <a href="home.html#how">이용 방법</a>
-          <a href="home.html#voices">만남</a>
+          <a href="index.html#story">이야기</a>
+          <a href="index.html#how">이용 방법</a>
+          <a href="index.html#voices">만남</a>
           <a href="install.html" aria-current="page">앱 설치</a>
         </nav>
         <a class="nav-cta" href="#stores">앱 받기</a>
@@ -43,66 +49,82 @@
     </header>
 
     <main>
-      <section class="install">
-        <div class="install-copy">
-          <p class="kicker kicker-sky">Download</p>
+      <section class="gate">
+        <div class="gate-copy">
+          <p class="kicker kicker-sky">Closed beta</p>
 
           <h1>
-            INEN을<br />
-            <em>스토어에서 받으세요.</em>
+            스토어에서 받고,<br />
+            <em>안에서 시작하세요.</em>
           </h1>
 
           <p class="lede">
-            iOS와 Android 중 쓰시는 쪽으로 이어집니다.
-            설치 후 가입·프로필·교회 인증까지 진행할 수 있고, 인원이 모이면 승인과 함께 소개가 열립니다.
+            App Store · Google Play에서 INEN을 설치한 뒤 가입과 프로필 설정까지 진행할 수 있어요.
+            인원이 모이면 운영팀이 승인을 열어 오늘의 소개가 시작됩니다.
           </p>
 
-          <ol class="path" aria-label="설치까지">
+          <ol class="path" aria-label="참여 순서">
             <li class="is-now"><span>01</span>앱 설치</li>
             <li><span>02</span>가입 · 프로필</li>
             <li><span>03</span>승인 후 소개</li>
           </ol>
         </div>
 
-        <div class="store-board" id="stores">
-          <a class="store-card is-soon" data-store="ios" href="#">
-            <span class="store-os">iOS</span>
-            <strong>App Store</strong>
-            <small data-store-soon>등록 준비 중 · 링크가 열리면 연결됩니다</small>
-            <small data-store-ready hidden>탭해서 설치하기</small>
-          </a>
-          <a class="store-card is-soon" data-store="android" href="#">
-            <span class="store-os">Android</span>
-            <strong>Google Play</strong>
-            <small data-store-soon>등록 준비 중 · 링크가 열리면 연결됩니다</small>
-            <small data-store-ready hidden>탭해서 설치하기</small>
-          </a>
-          <p class="fine" data-store-group hidden>
+        <div class="gate-card" id="stores">
+          <p class="kicker">Download</p>
+          <h2>지금 설치하기</h2>
+          <p class="fine" style="margin-bottom: 14px">
+            스토어 링크가 연결되면 아래 카드가 바로 열립니다. 그전까지는 이 페이지에서 준비 상태를 확인할 수 있어요.
+          </p>
+          <div class="store-board" style="gap: 10px">
+            <a class="store-card is-soon" data-store="ios" href="#">
+              <span class="store-os">iOS</span>
+              <strong>App Store</strong>
+              <small data-store-soon>등록 준비 중 · 링크가 열리면 연결됩니다</small>
+              <small data-store-ready hidden>탭해서 설치하기</small>
+            </a>
+            <a class="store-card is-soon" data-store="android" href="#">
+              <span class="store-os">Android</span>
+              <strong>Google Play</strong>
+              <small data-store-soon>등록 준비 중 · 링크가 열리면 연결됩니다</small>
+              <small data-store-ready hidden>탭해서 설치하기</small>
+            </a>
+          </div>
+          <p class="fine" data-store-group hidden style="margin-top: 12px">
             Android는 먼저 <a data-store="androidGroup" href="#">INEN 테스터 그룹</a>에 가입한 뒤(같은 Google 계정),
             Google Play 카드를 눌러 주세요.
           </p>
-          <p class="fine">
-            앱에서 가입을 마친 뒤 <strong>알림을 꼭 켜 두세요.</strong>
-            인원이 모여 소개가 시작될 때 바로 안내받을 수 있습니다.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-sky" href="home.html">이야기로 돌아가기</a>
-            <a class="btn btn-fill" href="index.html">처음으로</a>
+          <div class="hero-actions" style="margin-top: 16px">
+            <a class="btn btn-sky" href="index.html">이야기 읽기</a>
+            <a class="btn btn-fill" href="index.html#top">홈으로</a>
           </div>
+          <p class="fine" style="margin-top: 14px">
+            가입 후 알림을 꼭 켜 두세요. 인원이 모여 소개가 시작될 때 바로 안내받을 수 있습니다.
+          </p>
         </div>
+      </section>
+
+      <section class="gate-photo">
+        <figure>
+          <img src="images/intro-today.png" alt="해 질 녘, 손을 잡고 길을 걷는 두 사람" />
+        </figure>
+        <p>
+          먼저 둘러보고 싶다면
+          <a href="index.html">홈페이지로 가기</a>
+        </p>
       </section>
     </main>
 
     <footer class="footer">
       <div class="footer-brand">
-        <a class="wordmark" href="home.html#top">INEN</a>
+        <a class="wordmark" href="index.html#top">INEN</a>
         <p>Faith · Respect · Love</p>
         <p><a href="mailto:ineninfo@gmail.com">ineninfo@gmail.com</a></p>
       </div>
       <nav>
-        <a href="home.html#story">이야기</a>
-        <a href="home.html#how">이용 방법</a>
-        <a href="home.html#voices">만남</a>
+        <a href="index.html#story">이야기</a>
+        <a href="index.html#how">이용 방법</a>
+        <a href="index.html#voices">만남</a>
         <a href="install.html">앱 설치</a>
       </nav>
       <p class="legal"><a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보 처리방침</a></p>
