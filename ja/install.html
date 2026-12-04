@@ -3,9 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>INEN — アプリインストール</title>
-    <meta name="description" content="INENアプリの案内。App Store・Google Playから受け取り、登録・プロフィールのあと承認を待ちます。" />
+    <title>INEN — アプリインストール · クローズドβ</title>
+    <meta
+      name="description"
+      content="INENクローズドβ。App Store・Google Playからインストールし、登録・プロフィール設定のあと承認で紹介が始まります。"
+    />
     <meta name="theme-color" content="#f7f3ee" />
+    <meta property="og:title" content="INEN — アプリインストール · クローズドβ" />
+    <meta property="og:description" content="一日ひとり。信仰のなかで出会い、実を結んだら去ります。" />
+    <meta property="og:image" content="../images/splash-field.png" />
     <link rel="icon" type="image/png" href="../images/favicon.png?v=2" />
     <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
     <link rel="alternate" hreflang="ko" href="../install.html" />
@@ -18,17 +24,16 @@
     />
     <link rel="stylesheet" href="../styles.css" />
   </head>
-  <body class="page-install">
+  <body class="page-landing">
     <a class="skip" href="#stores">インストールへスキップ</a>
 
     <header class="nav" id="nav">
       <div class="nav-inner">
-        <a class="wordmark" href="home.html#top" aria-label="INEN ホーム">INEN</a>
+        <a class="wordmark" href="index.html#top" aria-label="INEN ホーム">INEN</a>
         <nav class="nav-links" id="nav-links" aria-label="メニュー">
-          <a href="home.html#story">ストーリー</a>
-          <a href="home.html#how">使い方</a>
-          <a href="home.html#voices">出会い</a>
-          <a href="install.html" aria-current="page">アプリ</a>
+          <a href="index.html#story">ストーリー</a>
+          <a href="index.html#how">使い方</a>
+          <a href="index.html#voices">出会い</a>
         </nav>
         <a class="nav-cta" href="#stores">アプリを入手</a>
         <nav class="nav-lang" aria-label="言語">
@@ -43,66 +48,103 @@
     </header>
 
     <main>
-      <section class="install">
-        <div class="install-copy">
-          <p class="kicker kicker-sky">Download</p>
+      <section class="gate">
+        <div class="gate-copy">
+          <p class="kicker kicker-sky">Closed beta</p>
 
           <h1>
-            INENを<br />
-            <em>ストアで受け取ってください。</em>
+            ストアで受け取って、<br />
+            <em>始めてください。</em>
           </h1>
 
           <p class="lede">
-            iOSとAndroidのどちらかへ進みます。
-            インストール後に登録・プロフィール・教会認証まで進められ、人数が揃うと承認とともに紹介が開きます。
+            App Store・Google PlayからINENをインストールしたあと、登録とプロフィール設定まで進められます。
+            男女それぞれ50名が揃うと、運営が承認を開き紹介が始まります。
+            席が埋まる前に、ストアから受け取って承認申請まで進めてください。
           </p>
 
-          <ol class="path" aria-label="インストールまで">
+          <div class="seats" aria-label="承認申請の状況">
+            <article data-seat="male">
+              <header>
+                <b>男性</b>
+                <em data-seat-tag>募集中</em>
+              </header>
+              <div class="seat-track is-sky" aria-hidden="true"><i data-seat-fill></i></div>
+              <p data-seat-count>0 / 50</p>
+            </article>
+            <article data-seat="female">
+              <header>
+                <b>女性</b>
+                <em data-seat-tag>募集中</em>
+              </header>
+              <div class="seat-track" aria-hidden="true"><i data-seat-fill></i></div>
+              <p data-seat-count>0 / 50</p>
+            </article>
+          </div>
+          <p class="seat-note" id="seat-note"></p>
+
+          <ol class="path" aria-label="参加の流れ">
             <li class="is-now"><span>01</span>アプリ</li>
             <li><span>02</span>登録 · プロフィール</li>
             <li><span>03</span>承認後の紹介</li>
           </ol>
         </div>
 
-        <div class="store-board" id="stores">
-          <a class="store-card is-soon" data-store="ios" href="#">
-            <span class="store-os">iOS</span>
-            <strong>App Store</strong>
-            <small data-store-soon>準備中 · リンクが開いたら接続されます</small>
-            <small data-store-ready hidden>タップしてインストール</small>
-          </a>
-          <a class="store-card is-soon" data-store="android" href="#">
-            <span class="store-os">Android</span>
-            <strong>Google Play</strong>
-            <small data-store-soon>準備中 · リンクが開いたら接続されます</small>
-            <small data-store-ready hidden>タップしてインストール</small>
-          </a>
-          <p class="fine" data-store-group hidden>
+        <div class="gate-card" id="stores">
+          <p class="kicker">Download</p>
+          <h2>いまインストール</h2>
+          <p class="fine" style="margin-bottom: 14px">
+            ストアリンクがつながると、下のカードがすぐ開きます。それまではこのページで準備状況を確認できます。
+          </p>
+          <div class="store-board" style="gap: 10px">
+            <a class="store-card is-soon" data-store="ios" href="#">
+              <span class="store-os">iOS</span>
+              <strong>App Store</strong>
+              <small data-store-soon>準備中 · リンクが開いたら接続されます</small>
+              <small data-store-ready hidden>タップしてインストール</small>
+            </a>
+            <a class="store-card is-soon" data-store="android" href="#">
+              <span class="store-os">Android</span>
+              <strong>Google Play</strong>
+              <small data-store-soon>準備中 · リンクが開いたら接続されます</small>
+              <small data-store-ready hidden>タップしてインストール</small>
+            </a>
+          </div>
+          <p class="fine" data-store-group hidden style="margin-top: 12px">
             Androidは先に <a data-store="androidGroup" href="#">INENテスターグループ</a> に参加してから（同じGoogleアカウント）、
             Google Playカードを押してください。
           </p>
-          <p class="fine">
-            アプリで登録を終えたら、<strong>通知を必ずオンにしてください。</strong>
-            人数が揃い紹介が始まるとき、すぐ案内を受け取れます。
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-sky" href="home.html">ストーリーへ戻る</a>
-            <a class="btn btn-fill" href="index.html">最初へ</a>
+          <div class="hero-actions" style="margin-top: 16px">
+            <a class="btn btn-sky" href="index.html">ストーリーを読む</a>
+            <a class="btn btn-fill" href="index.html#top">ホームへ</a>
           </div>
+          <p class="fine" style="margin-top: 14px">
+            登録後は通知を必ずオンにしてください。男女50名が揃い紹介が開くとき、すぐ案内を受け取れます。
+          </p>
         </div>
+      </section>
+
+      <section class="gate-photo">
+        <figure>
+          <img src="../images/intro-today.png" alt="夕暮れ、手をつないで道を歩く二人" />
+        </figure>
+        <p>
+          まず見てみたい方は
+          <a href="index.html">ホームページへ</a>
+        </p>
       </section>
     </main>
 
     <footer class="footer">
       <div class="footer-brand">
-        <a class="wordmark" href="home.html#top">INEN</a>
+        <a class="wordmark" href="index.html#top">INEN</a>
         <p>Faith · Respect · Love</p>
         <p><a href="mailto:ineninfo@gmail.com">ineninfo@gmail.com</a></p>
       </div>
       <nav>
-        <a href="home.html#story">ストーリー</a>
-        <a href="home.html#how">使い方</a>
-        <a href="home.html#voices">出会い</a>
+        <a href="index.html#story">ストーリー</a>
+        <a href="index.html#how">使い方</a>
+        <a href="index.html#voices">出会い</a>
         <a href="install.html">アプリ</a>
       </nav>
       <p class="legal"><a href="terms.html">利用規約</a> · <a href="privacy.html">プライバシーポリシー</a></p>
