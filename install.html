@@ -52,15 +52,23 @@
         <div class="gate-copy">
           <p class="kicker kicker-sky">Closed beta</p>
 
+          <img
+            class="gate-brand"
+            src="images/inen-logo.png"
+            width="188"
+            height="78"
+            alt="INEN"
+          />
+
           <h1>
-            스토어에서 받고,<br />
-            <em>시작하세요.</em>
+            스토어에서<br />
+            <em>받으세요.</em>
           </h1>
 
           <p class="lede">
-            App Store · Google Play에서 INEN을 설치한 뒤 가입과 프로필 설정까지 진행할 수 있어요.
-            남녀 50명 인원이 채워지면 운영팀이 승인을 열어 소개가 시작됩니다.
-            자리가 차기 전에 스토어에서 받고, 승인 신청까지 이어 주세요.
+            iOS Android 다운로드<br />
+            설치 후 가입·프로필·교회 인증까지 진행하고<br />
+            인원이 모이면 승인과 함께 소개가 열립니다.
           </p>
 
           <div class="seats" aria-label="승인 신청 현황">
@@ -94,20 +102,40 @@
           <p class="kicker">Download</p>
           <h2>지금 설치하기</h2>
           <p class="fine" style="margin-bottom: 14px">
-            스토어 링크가 연결되면 아래 카드가 바로 열립니다. 그전까지는 이 페이지에서 준비 상태를 확인할 수 있어요.
+            쓰는 기기 쪽 카드를 누르면 App Store 또는 Google Play로 이동합니다. 휴대폰에서는 스토어 앱이 열립니다.
           </p>
           <div class="store-board" style="gap: 10px">
             <a class="store-card is-soon" data-store="ios" href="#">
-              <span class="store-os">iOS</span>
-              <strong>App Store</strong>
-              <small data-store-soon>등록 준비 중 · 링크가 열리면 연결됩니다</small>
-              <small data-store-ready hidden>탭해서 설치하기</small>
+              <span class="store-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
+                  <path
+                    fill="currentColor"
+                    d="M16.365 12.23c-.023-2.224 1.817-3.292 1.9-3.343-1.037-1.516-2.648-1.723-3.216-1.745-1.367-.139-2.668.805-3.361.805-.693 0-1.767-.784-2.906-.763-1.495.022-2.875.87-3.645 2.21-1.555 2.696-.397 6.687 1.118 8.876.74 1.07 1.62 2.27 2.776 2.227 1.115-.045 1.536-.72 2.884-.72 1.348 0 1.726.72 2.906.698 1.201-.02 1.963-1.09 2.698-2.165.85-1.243 1.199-2.447 1.22-2.51-.027-.012-2.338-.896-2.364-3.57zm-2.2-6.49c.615-.745 1.03-1.78.916-2.81-.886.036-1.957.59-2.592 1.334-.569.66-1.067 1.714-.933 2.725.986.076 1.994-.501 2.61-1.25z"
+                  />
+                </svg>
+              </span>
+              <span class="store-meta">
+                <span class="store-os">iOS</span>
+                <strong>App Store</strong>
+                <small data-store-soon>등록 준비 중 · 링크가 열리면 연결됩니다</small>
+                <small data-store-ready hidden>탭해서 설치하기</small>
+              </span>
             </a>
             <a class="store-card is-soon" data-store="android" href="#">
-              <span class="store-os">Android</span>
-              <strong>Google Play</strong>
-              <small data-store-soon>등록 준비 중 · 링크가 열리면 연결됩니다</small>
-              <small data-store-ready hidden>탭해서 설치하기</small>
+              <span class="store-icon store-icon-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
+                  <path fill="#32DEAA" d="M3.61 1.81 13.79 12 3.61 22.19A.996.996 0 0 1 3 21.27V2.73c0-.45.24-.86.61-.92z" />
+                  <path fill="#F5C518" d="m14.5 12.71 2.3 2.3-10.94 6.33 8.64-8.63z" />
+                  <path fill="#F75A4E" d="M14.5 11.29 5.86 2.66l8.64 8.63z" />
+                  <path fill="#3BCCFF" d="m16.8 10.51 2.81 1.63a1 1 0 0 1 0 1.73l-2.81 1.62L14.5 12l2.3-1.49z" />
+                </svg>
+              </span>
+              <span class="store-meta">
+                <span class="store-os">Android</span>
+                <strong>Google Play</strong>
+                <small data-store-soon>등록 준비 중 · 링크가 열리면 연결됩니다</small>
+                <small data-store-ready hidden>탭해서 설치하기</small>
+              </span>
             </a>
           </div>
           <p class="fine" data-store-group hidden style="margin-top: 12px">
@@ -116,7 +144,6 @@
           </p>
           <div class="hero-actions" style="margin-top: 16px">
             <a class="btn btn-sky" href="index.html">이야기 읽기</a>
-            <a class="btn btn-fill" href="index.html#top">홈으로</a>
           </div>
           <p class="fine" style="margin-top: 14px">
             가입 후 알림을 꼭 켜 두세요. 남녀 50명이 채워져 소개가 열릴 때 바로 안내받을 수 있습니다.
