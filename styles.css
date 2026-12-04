@@ -991,22 +991,27 @@ html[lang="ja"] body {
   padding: 36px 0 48px;
 }
 
+.gate-headline {
+  display: flex;
+  align-items: center;
+  gap: 14px 18px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
 .gate-brand {
   display: block;
-  width: clamp(132px, 22vw, 176px);
+  width: clamp(112px, 16vw, 148px);
   height: auto;
-  margin: 4px 0 18px;
+  flex: 0 0 auto;
 }
 
-.gate-copy h1 {
-  font-size: clamp(36px, 5.2vw, 72px);
-  margin-bottom: 20px;
-  line-height: 1.12;
-}
-
-.gate-copy h1 em {
-  display: inline-block;
-  white-space: nowrap;
+.gate-headline h1 {
+  margin: 0;
+  flex: 1 1 12rem;
+  min-width: min(100%, 12rem);
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.18;
 }
 
 .gate-copy em {
@@ -1014,12 +1019,8 @@ html[lang="ja"] body {
   color: var(--coral-deep);
 }
 
-.gate-copy .lede {
-  margin-bottom: 22px;
-}
-
-.gate-copy .seats {
-  margin-top: 4px;
+.gate-headline h1 em {
+  white-space: nowrap;
 }
 
 .path {
