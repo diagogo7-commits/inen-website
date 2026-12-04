@@ -28,9 +28,18 @@ window.InenLaunch = {
   caps: { male: 50, female: 50 },
   seed: { male: 0, female: 0 },
   stillAcceptWhenFull: true,
+  // Locale strings (ko / ja). wireStores picks by <html lang>.
+  // Apple: same trackId 6837040145 on /kr and /jp (verified INEN, bundle kr.co.inen.app).
+  // Play: standard details URL for package kr.co.inen.app (same bundle as App Store).
   stores: {
-    ios: "",
-    android: "",
+    ios: {
+      ko: "https://apps.apple.com/kr/app/inen/id6837040145",
+      ja: "https://apps.apple.com/jp/app/inen/id6837040145",
+    },
+    android: {
+      ko: "https://play.google.com/store/apps/details?id=kr.co.inen.app&hl=ko",
+      ja: "https://play.google.com/store/apps/details?id=kr.co.inen.app&hl=ja",
+    },
     androidGroup: "",
   },
   paths: {
@@ -181,12 +190,19 @@ window.InenLaunch = {
     paintSeats();
   }
 
+  function resolveStoreUrl(key) {
+    const v = L.stores[key];
+    if (!v) return "";
+    if (typeof v === "string") return v;
+    return v[ja ? "ja" : "ko"] || v.ko || "";
+  }
+
   function wireStores() {
     document.querySelectorAll("[data-store-group]").forEach((el) => {
-      el.hidden = !L.stores.androidGroup;
+      el.hidden = !resolveStoreUrl("androidGroup");
     });
     document.querySelectorAll("[data-store]").forEach((el) => {
-      const url = L.stores[el.dataset.store];
+      const url = resolveStoreUrl(el.dataset.store);
       const soon = el.querySelector("[data-store-soon]");
       const ready = el.querySelector("[data-store-ready]");
       if (url) {
