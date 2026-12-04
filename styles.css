@@ -1242,6 +1242,7 @@ html[lang="ja"] body {
   border: 1px solid transparent;
   text-decoration: none;
   color: inherit;
+  cursor: pointer;
 }
 
 .store-card:not(.is-soon):hover {

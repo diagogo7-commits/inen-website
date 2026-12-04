@@ -202,7 +202,10 @@ window.InenLaunch = {
       el.hidden = !resolveStoreUrl("androidGroup");
     });
     document.querySelectorAll("[data-store]").forEach((el) => {
-      const url = resolveStoreUrl(el.dataset.store);
+      const configured = resolveStoreUrl(el.dataset.store);
+      const existing = el.getAttribute("href") || "";
+      // Keep a real markup href if config is empty (e.g. stale cached launch.js risk).
+      const url = configured || (/^https?:\/\//i.test(existing) ? existing : "");
       const soon = el.querySelector("[data-store-soon]");
       const ready = el.querySelector("[data-store-ready]");
       if (url) {
@@ -214,10 +217,17 @@ window.InenLaunch = {
         if (ready) ready.hidden = false;
       } else {
         el.href = "#";
+        el.removeAttribute("target");
+        el.removeAttribute("rel");
         el.classList.add("is-soon");
         if (soon) soon.hidden = false;
         if (ready) ready.hidden = true;
-        el.addEventListener("click", (ev) => ev.preventDefault());
+        // Block only when no store URL is available — never blank out live links.
+        el.addEventListener("click", (ev) => {
+          if (!resolveStoreUrl(el.dataset.store) && !/^https?:\/\//i.test(el.getAttribute("href") || "")) {
+            ev.preventDefault();
+          }
+        });
       }
     });
   }
