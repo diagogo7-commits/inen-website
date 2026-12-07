@@ -300,12 +300,19 @@ html[lang="ja"] body {
 
 .hero-copy h1 {
   font-size: clamp(48px, 6.4vw, 88px);
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 
 .hero-copy em {
   font-style: italic;
   color: var(--coral-deep);
+}
+
+.lede {
+  font-size: 17px;
+  color: var(--ink-soft);
+  max-width: 38ch;
+  margin-bottom: 16px;
 }
 
 .hero-lead {
@@ -316,14 +323,7 @@ html[lang="ja"] body {
   line-height: 1.35;
   color: var(--ink);
   max-width: 18em;
-  margin: 0 0 16px;
-}
-
-.lede {
-  font-size: 17px;
-  color: var(--ink-soft);
-  max-width: 38ch;
-  margin-bottom: 32px;
+  margin: 0 0 28px;
 }
 
 .hero-actions {
