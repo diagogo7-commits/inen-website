@@ -257,6 +257,10 @@ html[lang="ja"] {
   --serif: "Cormorant Garamond", "Noto Serif JP", "Hiragino Mincho ProN", serif;
 }
 
+html[lang="ja"] .hero-lead {
+  font-family: "Noto Serif JP", "Noto Serif KR", var(--serif);
+}
+
 html[lang="ja"] body {
   letter-spacing: 0.04em;
   line-height: 1.85;
@@ -316,7 +320,8 @@ html[lang="ja"] body {
 }
 
 .hero-lead {
-  font-family: var(--serif);
+  /* Prefer CJK serif first so Latin digits like 1:1 match surrounding Korean/Japanese. */
+  font-family: "Noto Serif KR", "Noto Serif JP", var(--serif);
   font-size: clamp(24px, 2.9vw, 32px);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -955,8 +960,10 @@ html[lang="ja"] body {
     padding-top: 18px;
   }
 
+  /* live-photo is position:absolute — hero-photo must keep its own height or it collapses. */
   .hero-photo {
-    min-height: 0;
+    min-height: 62vh;
+    height: 62vh;
   }
 
   .hero-photo .live-photo,
