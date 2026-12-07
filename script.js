@@ -4,6 +4,7 @@ const menu = document.getElementById("menu");
 const links = document.getElementById("nav-links");
 const form = document.getElementById("wait-form");
 const ok = document.getElementById("form-ok");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (nav) {
   const onScroll = () => {
@@ -55,3 +56,53 @@ if (form && ok) {
     ok.hidden = false;
   });
 }
+
+function petalsHtml(count = 18) {
+  return Array.from({ length: count }, (_, i) => {
+    const left = 3 + ((i * 19) % 94);
+    const delay = ((i * 0.37) % 7).toFixed(2);
+    const dur = 9 + (i % 6);
+    const size = 7 + (i % 8);
+    const drift = i % 2 === 0 ? 18 : -16;
+    return `<span class="petal" style="left:${left}%;--delay:${delay}s;--dur:${dur}s;--size:${size}px;--drift:${drift}px"></span>`;
+  }).join("");
+}
+
+function dustHtml(count = 16) {
+  return Array.from({ length: count }, (_, i) => {
+    const left = 10 + ((i * 17) % 80);
+    const delay = ((i * 0.55) % 8).toFixed(2);
+    const dur = 11 + (i % 7);
+    const size = 2 + (i % 3);
+    return `<i class="dust" style="left:${left}%;--delay:${delay}s;--dur:${dur}s;--size:${size}px"></i>`;
+  }).join("");
+}
+
+function bindLivePhoto(root) {
+  if (!root) return () => {};
+  const frames = [...root.querySelectorAll(".live-frame")];
+  frames.forEach((img) => {
+    const preload = new Image();
+    preload.src = img.currentSrc || img.src;
+  });
+  if (frames.length < 2 || reduceMotion) return () => {};
+  const seq = frames.map((_, i) => i);
+  for (let n = frames.length - 2; n > 0; n -= 1) seq.push(n);
+  let k = 0;
+  const id = setInterval(() => {
+    frames[seq[k]].classList.remove("is-on");
+    k = (k + 1) % seq.length;
+    frames[seq[k]].classList.add("is-on");
+  }, 2800);
+  return () => clearInterval(id);
+}
+
+document.querySelectorAll("[data-petals]").forEach((el) => {
+  if (!reduceMotion) el.innerHTML = petalsHtml();
+});
+
+document.querySelectorAll("[data-dust]").forEach((el) => {
+  if (!reduceMotion) el.innerHTML = dustHtml();
+});
+
+document.querySelectorAll("[data-live-photo]").forEach((el) => bindLivePhoto(el));

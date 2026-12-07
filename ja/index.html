@@ -37,6 +37,7 @@
           <a href="#story">ストーリー</a>
           <a href="#how">使い方</a>
           <a href="#voices">出会い</a>
+          <a class="nav-menu-cta" href="install.html">アプリを入手</a>
         </nav>
         <a class="nav-cta" href="install.html">アプリを入手</a>
         <nav class="nav-lang" aria-label="言語">
@@ -59,7 +60,7 @@
             <em>去ります。</em>
           </h1>
           <p class="lede">
-            無限スワイプではなく、今日のひとり。
+            無限スワイプではなく、一日ひとり、1対1の紹介を受けてみてください。
             信仰のなかで出会いを実らせたあと、このアプリを消す日が、私たちとの終わりになりますように。
           </p>
           <div class="hero-actions">
@@ -69,7 +70,11 @@
           <p class="hero-meta">Faith · Respect · Love</p>
         </div>
         <figure class="hero-photo">
-          <img src="../images/splash-field.png" alt="白い花畑を並んで歩くふたり" fetchpriority="high" />
+          <div class="live-photo is-walk" data-live-photo>
+            <img class="live-frame is-on" src="../images/splash-field.png" alt="白い花畑を並んで歩くふたり" fetchpriority="high" />
+          </div>
+          <div class="splash-haze" aria-hidden="true"></div>
+          <div class="petals" data-petals aria-hidden="true"></div>
           <figcaption>一日の紹介は、一歩で十分です。</figcaption>
         </figure>
       </section>
@@ -81,9 +86,9 @@
           つくりました。
         </h2>
         <p>
-          INENは、あなたをアプリに縛りません。
-          同じ方向を向くふたりが、敬意と穏やかさのなかで知り合い、
-          手を取りあってここを卒業できるよう、お引き合わせします。
+          INENは、皆さんをアプリに引き留めようとしません。
+          ふたりが敬意と配慮をもって知り合い、
+          同じ方向を見つめながら手を取り、ここを離れていけるようにお手伝いする紹介です。
         </p>
       </section>
 
@@ -107,12 +112,14 @@
           <p class="kicker">Faith</p>
           <h2>信仰のなかで<br />出会うご縁</h2>
           <p>
-            教団と信仰告白が、プロフィールのいちばん前にあります。
-            毎週の礼拝、祈り、グループのように、暮らしのなかの信仰から話が始まります。
+            信仰告白がプロフィールのいちばん前にあります。
+            毎週の礼拝と共同体での交わりのように、信仰の生活から先に分かち合いましょう。
           </p>
         </div>
         <figure class="chapter-photo">
-          <img src="../images/intro-today.png" alt="夕暮れ、手をつないで歩くふたり" loading="lazy" />
+          <div class="live-photo is-walk" data-live-photo>
+            <img class="live-frame is-on" src="../images/intro-today.png" alt="夕暮れ、手をつないで歩くふたり" loading="lazy" />
+          </div>
         </figure>
       </article>
 
@@ -121,12 +128,14 @@
           <p class="kicker kicker-sky">One a day</p>
           <h2>一日、<br />ひとり</h2>
           <p>
-            今日の紹介は一度きり。時間が過ぎれば、その紹介は閉じます。
-            焦りより、見極める時間と、ていねいさを大切にします。
+            紹介は一日に一度だけ。時間が過ぎれば期限切れになります。
+            霊的な識別力をもって、ていねいに相手を見つめます。
           </p>
         </div>
         <figure class="chapter-photo">
-          <img src="../images/intro-one.png" alt="庭で白い花束を抱えた女性" loading="lazy" />
+          <div class="live-photo is-portrait" data-live-photo>
+            <img class="live-frame is-on" src="../images/intro-one.png" alt="庭で白い花束を抱えた女性" loading="lazy" />
+          </div>
         </figure>
       </article>
 
@@ -135,13 +144,17 @@
           <p class="kicker kicker-sky">Verified</p>
           <h2>確かめられた<br />信仰の共同体</h2>
           <p>
-            所属教会を認証し、管理者が目を通して承認します。
-            安心して出会える場にするためです。
-            審査を経てから、今日の紹介が開きます。
+            所属教会を認証し、管理者が直接承認します。
+            互いがより安心して出会える場をつくります。
+            登録審査を経てから、今日の紹介が開きます。
           </p>
         </div>
         <figure class="chapter-photo">
-          <img src="../images/intro-verify.png" alt="静かな礼拝堂の通路と祭壇" loading="lazy" />
+          <div class="live-photo is-light" data-live-photo>
+            <img class="live-frame is-on" src="../images/intro-verify.png" alt="静かな礼拝堂の通路と祭壇" loading="lazy" />
+          </div>
+          <div class="live-rays" aria-hidden="true"></div>
+          <div class="live-dust" data-dust aria-hidden="true"></div>
         </figure>
       </article>
 
@@ -151,17 +164,22 @@
           <h2>急がない<br />関係</h2>
           <p>
             好意も会話も、ていねいに。
-            教会名と本名はマッチの直後に。Kakao と Line は、相手が許したあとだけ開きます。
-            スピードを求めないこと。それが、INENの大切にする敬意です。
+            教会名と本名はマッチ成立のあと、Kakao · Line は相手が許したあとだけ開きます。
           </p>
         </div>
         <figure class="chapter-photo">
-          <img src="../images/intro-pace.png" alt="同じテーブルのコーヒー二杯と白い花" loading="lazy" />
+          <div class="live-photo is-breeze" data-live-photo>
+            <img class="live-frame is-on" src="../images/intro-pace.png" alt="同じテーブルのコーヒー二杯と白い花" loading="lazy" />
+            <img class="live-frame" src="../images/intro-pace-2.png" alt="" loading="lazy" />
+          </div>
+          <div class="live-steam" aria-hidden="true"><i></i><i></i></div>
         </figure>
       </article>
 
       <section class="fruit">
-        <img src="../images/intro-fruit.png" alt="聖堂へ向かって手をつなぎ歩くふたり" loading="lazy" />
+        <div class="live-photo is-walk" data-live-photo>
+          <img class="live-frame is-on" src="../images/intro-fruit.png" alt="聖堂へ向かって手をつなぎ歩くふたり" loading="lazy" />
+        </div>
         <div class="fruit-veil"></div>
         <blockquote>
           <p>良い出会いを実らせ、<br />ふたりで手を取り、アプリを去る日。</p>
@@ -179,7 +197,7 @@
           <li>
             <span>01</span>
             <h3>教会の認証</h3>
-            <p>教会名と共同体を提出すると、管理者が審査します。承認のあと、今日のマッチが開きます。</p>
+            <p>教会名と共同体を提出すると、管理者が直接審査します。承認のあと、今日の紹介が開きます。</p>
           </li>
           <li>
             <span>02</span>
@@ -194,7 +212,7 @@
           <li>
             <span>04</span>
             <h3>対話と交際</h3>
-            <p>マッチ後、日韓の対訳チャットが始まります。教会名と本名はすぐに見え、Kakao と Line は相手の許可があってから開きます。</p>
+            <p>マッチ後、日韓の翻訳チャットが始まります。教会名と本名はマッチ後に公開され、Kakao · Line は一方からリクエストし、相手が許したあとだけ開きます。</p>
           </li>
         </ol>
         </div>
@@ -282,15 +300,15 @@
           </details>
           <details>
             <summary>なぜ教会の認証が必要ですか？</summary>
-            <p>ご登録の承認のために、所属教会を確認します。自動ではなく、人が目を通して承認します。</p>
+            <p>信仰者として真剣な出会いのために、写真と教会の基本情報をINENで確認したうえで承認します。信頼できない人の紹介ではなく、信頼できる兄弟姉妹の紹介の場です。</p>
           </details>
           <details>
             <summary>韓国の方ともマッチしますか？</summary>
-            <p>はい。チャットは、韓国語と日本語の原文と訳を並べて表示します。</p>
+            <p>はい。チャットは韓国語と日本語の原文・訳を一緒に表示し、日韓クリスチャンの紹介がメインです。</p>
           </details>
           <details>
             <summary>本名と連絡先はいつ見えますか？</summary>
-            <p>紹介画面ではニックネームだけです。マッチすると教会名と本名が互いへ開き、Kakao と Line は相手が許したあとだけ公開されます。</p>
+            <p>紹介画面ではニックネームだけです。マッチすると教会名と本名が互いへ開き、Kakao · Line はマッチ後、相手が許したあとだけ公開されます。</p>
           </details>
         </div>
       </section>
@@ -299,14 +317,9 @@
         <div class="begin-copy">
           <p class="kicker kicker-sky">Next</p>
           <h2>ストーリーの次は、<br />インストールのご案内です</h2>
-          <p>
-            ストアに並ぶ前でも、この道順は変わりません。
-            ご予約のあと招待が届いたら、次の画面からインストールにつながります。
-          </p>
         </div>
         <div class="begin-actions">
           <a class="btn btn-fill" href="install.html">アプリのご案内</a>
-          <a class="btn btn-sky" href="install.html">アプリを入手</a>
         </div>
       </section>
     </main>
