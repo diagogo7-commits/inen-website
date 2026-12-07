@@ -300,12 +300,23 @@ html[lang="ja"] body {
 
 .hero-copy h1 {
   font-size: clamp(48px, 6.4vw, 88px);
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .hero-copy em {
   font-style: italic;
   color: var(--coral-deep);
+}
+
+.hero-lead {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.9vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 18em;
+  margin: 0 0 16px;
 }
 
 .lede {
@@ -996,6 +1007,11 @@ html[lang="ja"] body {
 
   .hero-copy h1 {
     font-size: 48px;
+  }
+
+  .hero-lead {
+    font-size: 23px;
+    margin-bottom: 14px;
   }
 
   .fruit {
