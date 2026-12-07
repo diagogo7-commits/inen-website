@@ -14,22 +14,45 @@ if (nav) {
   window.addEventListener("scroll", onScroll, { passive: true });
 }
 
+function setMenuOpen(open) {
+  if (!nav || !menu) return;
+  nav.classList.toggle("is-open", open);
+  menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute(
+    "aria-label",
+    open ? (ja ? "メニューを閉じる" : "메뉴 닫기") : ja ? "メニューを開く" : "메뉴 열기"
+  );
+}
+
 if (menu && nav) {
+  // Keep page scrollable while open — no body overflow / position lock.
   menu.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
-    menu.setAttribute("aria-expanded", String(open));
-    menu.setAttribute("aria-label", open ? (ja ? "メニューを閉じる" : "메뉴 닫기") : ja ? "メニューを開く" : "메뉴 열기");
-    document.body.style.overflow = open ? "hidden" : "";
+    setMenuOpen(!nav.classList.contains("is-open"));
+  });
+
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (!nav.classList.contains("is-open")) return;
+      const t = e.target;
+      if (t instanceof Node && nav.contains(t)) return;
+      setMenuOpen(false);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      setMenuOpen(false);
+      menu.focus();
+    }
   });
 }
 
 if (links) {
   links.querySelectorAll("a").forEach((a) => {
     a.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      menu?.setAttribute("aria-expanded", "false");
-      menu?.setAttribute("aria-label", ja ? "メニューを開く" : "메뉴 열기");
-      document.body.style.overflow = "";
+      setMenuOpen(false);
     });
   });
 }
