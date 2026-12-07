@@ -22,24 +22,94 @@ function setMenuOpen(open) {
     "aria-label",
     open ? (ja ? "メニューを閉じる" : "메뉴 닫기") : ja ? "メニューを開く" : "메뉴 열기"
   );
+  // Never lock document scroll (iOS Safari cancels touch-scroll if layout changes mid-gesture).
+  document.documentElement.style.overflow = "";
+  document.body.style.overflow = "";
+  document.body.style.position = "";
+  document.body.style.top = "";
+  document.body.style.width = "";
+}
+
+function isMenuChrome(target) {
+  return target instanceof Node && !!nav && nav.contains(target);
 }
 
 if (menu && nav) {
-  // Keep page scrollable while open — no body overflow / position lock.
-  menu.addEventListener("click", () => {
+  menu.addEventListener("click", (e) => {
+    e.stopPropagation();
     setMenuOpen(!nav.classList.contains("is-open"));
   });
 
+  // iOS Safari: do NOT close on touchstart/pointerdown — that collapses the menu at the
+  // start of a pan and cancels the scroll gesture. Close only on a tap (small movement).
+  let tapStart = null;
+  const TAP_MOVE_PX = 12;
+
   document.addEventListener(
-    "pointerdown",
+    "touchstart",
     (e) => {
-      if (!nav.classList.contains("is-open")) return;
-      const t = e.target;
-      if (t instanceof Node && nav.contains(t)) return;
+      if (!nav.classList.contains("is-open") || !e.changedTouches?.length) return;
+      const t = e.changedTouches[0];
+      tapStart = { x: t.clientX, y: t.clientY, target: e.target, id: t.identifier };
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!tapStart) return;
+      for (const t of e.touches) {
+        if (t.identifier !== tapStart.id) continue;
+        if (Math.hypot(t.clientX - tapStart.x, t.clientY - tapStart.y) > TAP_MOVE_PX) {
+          tapStart = null; // treat as scroll / pan — keep menu open
+        }
+        break;
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "touchend",
+    (e) => {
+      if (!tapStart || !nav.classList.contains("is-open")) {
+        tapStart = null;
+        return;
+      }
+      const start = tapStart;
+      tapStart = null;
+      if (isMenuChrome(start.target)) return;
+      // Confirm this touch ended without becoming a pan.
+      let ended = null;
+      for (const t of e.changedTouches) {
+        if (t.identifier === start.id) {
+          ended = t;
+          break;
+        }
+      }
+      if (ended && Math.hypot(ended.clientX - start.x, ended.clientY - start.y) > TAP_MOVE_PX) {
+        return;
+      }
       setMenuOpen(false);
     },
     { passive: true }
   );
+
+  document.addEventListener(
+    "touchcancel",
+    () => {
+      tapStart = null;
+    },
+    { passive: true }
+  );
+
+  // Mouse / trackpad / VoiceOver fallback (desktop + non-touch).
+  document.addEventListener("click", (e) => {
+    if (!nav.classList.contains("is-open")) return;
+    if (isMenuChrome(e.target)) return;
+    setMenuOpen(false);
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav.classList.contains("is-open")) {
